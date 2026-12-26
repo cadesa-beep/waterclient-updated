@@ -12,10 +12,20 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 9.2.1
-      - run: unzip -q waterclient-*.zip
-      - run: gradle build
-        working-directory: waterclient
+      - name: Unzip and build
+        run: |
+          shopt -s nullglob nocaseglob
+          for z in *.zip; do unzip -qo "$z"; done
+          echo "Files in repo:"
+          ls -R . | head -n 60
+          file=$(find . -name build.gradle | head -n 1)
+          if [ -z "$file" ]; then
+            echo "error: no zip or build.gradle found, upload the v11 zip"
+            exit 1
+          fi
+          cd "$(dirname "$file")"
+          gradle build
       - uses: actions/upload-artifact@v4
         with:
           name: waterclient
-          path: waterclient/build/libs/*.jar
+          path: "**/build/libs/*.jar"
