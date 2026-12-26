@@ -283,6 +283,7 @@ public final class Config {
         }
 
         cat = "Client";
+        toggle("pausepackets", "Pause outgoing packets (singleplayer only)", false);
         toggle("container.close", "Close without packet button", true);
         choice("perf.quality", "Detail", 1, "Low", "Medium", "High");
         slider("perf.rate", "Cosmetic animation rate", 30f, 10f, 60f);

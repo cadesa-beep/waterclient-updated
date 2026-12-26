@@ -9,7 +9,8 @@
     "ParticleMixin",
     "ChatMixin",
     "TabAccessor",
-    "FrameMixin"
+    "FrameMixin",
+    "ConnectionMixin"
   ],
   "injectors": {
     "defaultRequire": 1

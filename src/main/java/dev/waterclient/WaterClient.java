@@ -17,6 +17,7 @@ import dev.waterclient.combat.FastPlace;
 import dev.waterclient.combat.ShieldDoubleClick;
 import dev.waterclient.combat.AxeSwap;
 import dev.waterclient.world.Webs;
+import dev.waterclient.network.PacketPause;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
@@ -55,6 +56,7 @@ public final class WaterClient implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             while (menu.consumeClick()) if (mc.screen == null) mc.setScreen(new MenuScreen());
             Optimizer.frameCap(mc);
+            PacketPause.tick(mc);
             tick(mc);
         });
         ClientPreAttackCallback.EVENT.register((mc, player, clickCount) -> {
